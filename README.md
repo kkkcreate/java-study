@@ -7,7 +7,7 @@
 ## 快速开始
 
 1. 用 IntelliJ IDEA 打开仓库根目录 `java-study`，确认项目 SDK 为 JDK 17。若提示找不到 `openjdk-17`，在项目结构中选择已安装的 JDK 17。
-2. 打开 [helloworld/src/Main.java](helloworld/src/Main.java)，点击 `main` 左侧运行按钮，确认环境可用。
+2. 打开 [helloworld/src/VariableDemo.java](helloworld/src/Main.java)，点击 `main` 左侧运行按钮，确认环境可用。
 3. 在 `java-basic` 做第 1 天的平均分自测。能独立完成就直接从第 2 天的 Spring Boot 接口开始。
 
 在 Windows PowerShell 中也可以从仓库根目录运行。下方示例优先使用当前机器上 IDEA 下载的 JDK 17，其他机器可设置 `JAVA_HOME`。
@@ -15,8 +15,8 @@
 ```powershell
 $jdk = Join-Path $HOME '.jdks\openjdk-17.0.2'
 if (-not (Test-Path "$jdk\bin\javac.exe")) { $jdk = $env:JAVA_HOME }
-& "$jdk\bin\javac.exe" --release 17 -encoding UTF-8 -d out/production/helloworld helloworld/src/Main.java
-if ($LASTEXITCODE -eq 0) { & "$jdk\bin\java.exe" -cp out/production/helloworld Main }
+& "$jdk\bin\javac.exe" --release 17 -encoding UTF-8 -d out/production/helloworld helloworld/src/VariableDemo.java
+if ($LASTEXITCODE -eq 0) { & "$jdk\bin\java.exe" -cp out/production/helloworld VariableDemo }
 ```
 
 ## 模块安排
