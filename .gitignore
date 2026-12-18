@@ -28,3 +28,24 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+# 只共享总工程的模块、JDK 和版本控制配置
+**/.idea/*
+!/.idea/.gitignore
+!/.idea/misc.xml
+!/.idea/modules.xml
+!/.idea/vcs.xml
+
+# Java 编译产物和构建缓存
+*.class
+target/
+.gradle/
+build/
+*.log
+
+# 本机环境和数据库连接配置
+.env
+.env.*
+!.env.example
+db.local.properties
+Thumbs.db
