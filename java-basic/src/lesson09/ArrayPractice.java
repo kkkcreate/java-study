@@ -1,6 +1,7 @@
 package lesson09;
 
 import java.util.Arrays;
+import java.util.Locale;
 
 import static support.Check.*;
 
@@ -8,43 +9,104 @@ public class ArrayPractice {
     // Java16 找极值
     // 接收 6 个整数，返回“最大值 最小值”。极值重复也只写一次。考虑所有数都为负数。
     static String extremes(int[] values) {
-        throw todo(); // TODO 在这里写你的答案
+        // TODO 在这里写你的答案
+        int maxValue = values[0];
+        int minValue = values[0];
+        for (int value : values) {
+            maxValue = Math.max(maxValue, value);
+            minValue = Math.min(minValue, value);
+        }
+        return String.format(Locale.ROOT, "%d %d", maxValue, minValue);
     }
 
     // Java17 原地倒转
     // 在原数组上把 6 个元素的顺序倒过来。测试负责打印前后快照。再试奇数长度和空数组。
     static void reverse(int[] values) {
-        throw todo(); // TODO 在这里写你的答案
+        // TODO 在这里写你的答案
+        int size = values.length;
+        for (int i = 0; i < size / 2; i ++) {
+            int temp = values[i];
+            int reverseIndex = size - 1 - i;
+            values[i] = values[reverseIndex];
+            values[reverseIndex] = temp;
+        }
     }
 
     // Java18 二维数组
     // 对每行长度可能不同的二维数组求总和。允许出现空行和空数组。
     static int sum(int[][] matrix) {
-        throw todo(); // TODO 在这里写你的答案
+        // TODO 在这里写你的答案
+        int sumResult = 0;
+        for (int[] arr : matrix) {
+            for (int value : arr) {
+                sumResult += value;
+            }
+        }
+        return sumResult;
     }
 
     // 加练 有效成绩平均分
     // 忽略 0 到 100 以外的分数，返回剩余分数的平均值。没有有效数据时抛出 IllegalArgumentException。
     static double validAverage(int[] scores) {
-        throw todo(); // TODO 在这里写你的答案
+        // TODO 在这里写你的答案
+        boolean hasEffectScore = false;
+        double scoreSum = 0;
+        int count = 0;
+        for (int score : scores) {
+            if (score < 0 || score > 100) continue;
+            scoreSum += score;
+            hasEffectScore = true;
+            count ++;
+        }
+        if (!hasEffectScore) {
+            throw new IllegalArgumentException("没有有效分数");
+        }
+        return scoreSum / count;
     }
 
     // 09-A 动态初始化和索引
     // 创建长度为 n 的 int 数组，偶数下标填入下标的平方，奇数下标保持默认值。n 非负。
     static int[] squares(int n) {
-        throw todo(); // TODO 在这里写你的答案
+        // TODO 在这里写你的答案
+        int[] arr = new int[n];
+        for (int i = 0; i < arr.length; i ++) {
+            if (i % 2 == 0) {
+                arr[i] = i * i;
+            }
+        }
+        return arr;
     }
 
     // 09-B 逐行复制
     // 复制每一行，所有负数替换为 0。行可能为空且长度不一，结果和原数组不能共享任何一行。
     static int[][] clean(int[][] rows) {
-        throw todo(); // TODO 在这里写你的答案
+        // TODO 在这里写你的答案
+        int[][] copiedArr = new int[rows.length][];
+        for (int i = 0; i < rows.length; i ++) {
+            copiedArr[i] = rows[i].clone();
+            for (int j = 0; j < copiedArr[i].length; j ++) {
+                if (copiedArr[i][j] < 0) {
+                    copiedArr[i][j] = 0;
+                }
+            }
+        }
+        return copiedArr;
     }
 
     // 09-C 综合 · 复制、排序、查找
     // 返回 target 在升序副本中第一次出现的下标，未找到返回 -1。不得修改输入。先手动排序一次，再用 Arrays.sort 与 binarySearch 重做，注意重复值。
     static int firstSortedIndex(int[] numbers, int target) {
-        throw todo(); // TODO 在这里写你的答案
+        // TODO 在这里写你的答案
+        int[] sortedNumbers = numbers.clone();
+        Arrays.sort(sortedNumbers);
+        int targetIndex = -1;
+        for (int i = 0; i < sortedNumbers.length; i ++) {
+            if (sortedNumbers[i] == target) {
+                targetIndex = i;
+                break;
+            }
+        }
+        return targetIndex;
     }
 
     public static void main(String[] args) {
