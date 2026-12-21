@@ -8,12 +8,18 @@ public class EncapsulationPractice {
     // getter 应读到最近一次设置后的结果。
     static class Person {
         // TODO 增加字段，再实现两个方法。
+        private int age;
         public void setAge(int age) {
-            throw todo();
+            this.age = validAge(age);
         }
 
         public int getAge() {
-            throw todo();
+            return age;
+        }
+
+        private int validAge(int value) {
+            if (value < 0) return 0;
+            return Math.min(200, value);
         }
     }
 
@@ -25,7 +31,11 @@ public class EncapsulationPractice {
         public int balance() { return balance; }
 
         boolean change(int delta) {
-            throw todo(); // TODO
+            // TODO
+            int value = balance + delta;
+            if (value < 0) return false;
+            balance = value;
+            return true;
         }
     }
 

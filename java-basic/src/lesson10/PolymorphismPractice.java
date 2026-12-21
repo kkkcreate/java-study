@@ -1,5 +1,7 @@
 package lesson10;
 
+import java.util.StringJoiner;
+
 import static support.Check.*;
 
 public class PolymorphismPractice {
@@ -30,21 +32,35 @@ public class PolymorphismPractice {
     static class Division extends Calculator {
         @Override
         String calculate(int x, int y) {
-            throw todo(); // TODO
+            // TODO
+            if (y == 0) {
+                return "Error";
+            }
+            return String.valueOf(x / y);
         }
     }
 
     // Java23 打印任意对象
     // 用一个方法接收任意引用类型。为便于断言，返回本应打印的文本，遵循对象自己的 toString。
     static String printable(Object value) {
-        throw todo(); // TODO 在这里写你的答案
+        // TODO 在这里写你的答案
+        return String.valueOf(value);
     }
 
     // Java24 判断实际类型
     // 传入的是 Base、Sub1 或 Sub2 的实例。返回实际类型的简单类名，不能带包名。
     // 先用 instanceof，学完反射后再试不写分支。
     static String className(Base value) {
-        throw todo(); // TODO 在这里写你的答案
+        // TODO 在这里写你的答案
+        return value.getClass().getSimpleName();
+//        if (value instanceof Sub1) {
+//            return Sub1.class.getSimpleName();
+//        }
+//
+//        if (value instanceof Sub2) {
+//            return Sub2.class.getSimpleName();
+//        }
+//        return Base.class.getSimpleName();
     }
 
     // 10-B 重写与父类调用
@@ -59,7 +75,8 @@ public class PolymorphismPractice {
         Starred(String id) { super(id); }
 
         @Override String title() {
-            throw todo(); // TODO
+            // TODO
+            return super.title() + " *";
         }
     }
 
@@ -70,7 +87,12 @@ public class PolymorphismPractice {
     }
 
     static String display(Row[] rows, Format format) {
-        throw todo(); // TODO
+        // TODO
+        StringJoiner joiner = new StringJoiner(",");
+        for (Row row : rows) {
+            joiner.add(format.apply(row.title()));
+        }
+        return joiner.toString();
     }
 
     public static void main(String[] args) {
