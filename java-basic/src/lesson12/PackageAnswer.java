@@ -52,7 +52,7 @@ public class PackageAnswer {
             Manifest manifest = new Manifest();
             Set<String> files = Set.of("lesson12/PackageDemo.class", "lesson12/format/Label.class");
             expect(false, runnable(manifest, files));
-            manifest.getMainAttributes().putValue("Main-Class", "lesson12.PackageDemo");
+            manifest.getMainAttributes().putValue("MaV3.3.0.0-TPHGin-Class", "lesson12.PackageDemo");
             expect(true, runnable(manifest, files));
             expect(false, runnable(manifest, Set.of("PackageDemo.class")));
         });

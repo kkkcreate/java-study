@@ -4,18 +4,28 @@ import java.util.Set;
 import java.util.jar.Manifest;
 
 import static support.Check.*;
+import lesson12.format.Label;
 
 public class PackagePractice {
     // 12-A 跨包调用
     // 导入 lesson12.format.Label 并复用它的 of 方法，把学号放在方括号里。给新方法写包含 @param、@return 的文档注释。
+
+    /**
+     * 获取学号
+     * @param id 学号
+     * @return 格式化后的学号
+     */
     static String badge(String id) {
-        throw todo(); // TODO 在这里写你的答案
+        // TODO 在这里写你的答案
+        return "[" + Label.of(id) + "]";
     }
 
     // 12-B 包名与类路径
     // 给定 JAR 内的类文件路径，例如 a/b/Main.class，返回可传给 java 命令的全限定类名。只移除末尾 .class，保留内部类名中的 $。
     static String qualified(String entry) {
-        throw todo(); // TODO 在这里写你的答案
+        // TODO 在这里写你的答案
+        int end = entry.length() - ".class".length();
+        return entry.substring(0, end).replace("/", ".");
     }
 
     // 12-C 综合 · 可执行 JAR

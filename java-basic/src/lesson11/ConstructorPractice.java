@@ -11,15 +11,19 @@ public class ConstructorPractice {
         private int y;
 
         public Data(int x, int y) {
-            throw todo(); // TODO
+            // TODO
+            this.x = x;
+            this.y = y;
         }
 
         public int getX() {
-            throw todo(); // TODO
+            // TODO
+            return x;
         }
 
         public int getY() {
-            throw todo(); // TODO
+            // TODO
+            return y;
         }
     }
 
@@ -39,8 +43,8 @@ public class ConstructorPractice {
         private final int z;
 
         Sub(int x, int y, int z) {
-            super(0, 0); // TODO 把占位参数换掉，并完成第三个字段的初始化。
-            throw todo();
+            super(x, y); // TODO 把占位参数换掉，并完成第三个字段的初始化。
+            this.z = z;
         }
 
         int calculate() {
@@ -53,23 +57,29 @@ public class ConstructorPractice {
     public static class Profile {
         private String nickname;
         public Profile() {
-            throw todo(); // TODO
+            // TODO
+            this("访客");
         }
         public Profile(String nickname) {
-            throw todo(); // TODO
+            // TODO
+            this.setNickname(nickname);
         }
         public String getNickname() {
-            throw todo(); // TODO
+            // TODO
+            return nickname;
         }
         public void setNickname(String nickname) {
-            throw todo(); // TODO
+            // TODO
+            String name = nickname.strip();
+            this.nickname = name.isEmpty() ? "访客" : name;
         }
     }
 
     // 11-B 综合 · 引用传递与对象复制
     // 给定一份已有资料，创建独立副本并更改副本昵称。不能修改原对象。即使新旧昵称相同也必须返回新实例。
     static Profile renameCopy(Profile source, String newName) {
-        throw todo(); // TODO 在这里写你的答案
+        // TODO 在这里写你的答案
+        return new Profile(newName);
     }
 
     public static void main(String[] args) {
